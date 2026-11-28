@@ -429,6 +429,7 @@ def mark_owned(args):
                 else:
                     passwd_query = ""
             else:
+                passwd_query = ""
                 uname = line.upper().strip()
 
             query = 'MATCH (n) WHERE n.name="{uname}" SET n.owned=true {notes} {passwd} RETURN n'.format(uname=uname,passwd=passwd_query,notes=note_string)
